@@ -4,19 +4,20 @@ require_relative 'provisioning/vbox.rb'
 VBoxUtils.check_version('7.2.4')
 Vagrant.require_version ">= 2.4.9"
 
-STUDEN_PREFIX = "X"
+STUDENT_PREFIX = "X"
 # Ansible controller
-ansible_controller_hostname = "#{STUDEN_PREFIX}-ansible"
+ansible_controller_hostname = "#{STUDENT_PREFIX}-ansible"
 # Web application server
-webapp_hostname = "#{STUDEN_PREFIX}-web"
+webapp_hostname = "#{STUDENT_PREFIX}-web"
 # Database server
-db_hostname = "#{STUDEN_PREFIX}-db"
+db_hostname = "#{STUDENT_PREFIX}-db"
 
 Vagrant.configure("2") do |config|
+  config.vm.box_server_url = "https://gac.udc.es/boxes"
   config.vm.box = "rreye/rocky-9"
   config.vm.box_version = "20260213"
   config.vm.box_check_update = false
-  
+
   # Configure hostmanager plugin
   config.hostmanager.enabled = true
   config.hostmanager.manage_host = true
@@ -29,11 +30,12 @@ Vagrant.configure("2") do |config|
     ansible.vm.provision "shell", run: "once", path: "provisioning/ansible-controller.sh"
 
     ansible.vm.provider "virtualbox" do |vb|
-	vb.name = "AISI-P3-EJ1-#{ansible.vm.hostname}"
-        vb.cpus = 1
-        vb.memory = 1024
-        vb.gui = false
-        vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+      vb.name = "AISI-P3-EJ1-#{ansible.vm.hostname}"
+      vb.cpus = 1
+      vb.memory = 1024
+      vb.gui = false
+      vb.check_guest_additions = false
+      vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
     end
   end
 
@@ -45,11 +47,12 @@ Vagrant.configure("2") do |config|
     web.vm.provision "shell", run: "once", path: "provisioning/servers.sh"
 
     web.vm.provider "virtualbox" do |vb|
-	vb.name = "AISI-P3-EJ1-#{web.vm.hostname}"
-        vb.cpus = 1
-        vb.memory = 1024
-        vb.gui = false
-        vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+      vb.name = "AISI-P3-EJ1-#{web.vm.hostname}"
+      vb.cpus = 1
+      vb.memory = 1024
+      vb.gui = false
+      vb.check_guest_additions = false
+      vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
     end
   end
 
@@ -60,11 +63,12 @@ Vagrant.configure("2") do |config|
     db.vm.provision "shell", run: "once", path: "provisioning/servers.sh"
 
     db.vm.provider "virtualbox" do |vb|
-	vb.name = "AISI-P3-EJ1-#{db.vm.hostname}"
-        vb.cpus = 1
-        vb.memory = 1024
-        vb.gui = false
-        vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
+      vb.name = "AISI-P3-EJ1-#{db.vm.hostname}"
+      vb.cpus = 1
+      vb.memory = 1024
+      vb.gui = false
+      vb.check_guest_additions = false
+      vb.customize ["modifyvm", :id, "--graphicscontroller", "vmsvga"]
     end
   end
 end

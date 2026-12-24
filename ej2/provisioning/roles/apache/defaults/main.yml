@@ -1,0 +1,5 @@
+# Default values of the role variables. Do not modify them here
+http_user: "Nombre y apellidos"
+http_vhost: "default-vhost"
+http_conf: "default-vhost.conf"
+default_site: "000-default.conf"

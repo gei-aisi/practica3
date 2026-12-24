@@ -2,4 +2,3 @@
 http_user: "Nombre y apellidos del alumno/a"
 http_vhost: "X-vhost"
 http_conf: "X.conf"
-default_site: 000-default.conf

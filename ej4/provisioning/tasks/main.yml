@@ -20,10 +20,10 @@
   loop:
     - grafana_config
     - prometheus_config
- 
+
 - name: Copy docker-compose.yml
   ansible.builtin.template:
-  # Add necessary lines here
+    # Add necessary lines here
 
 - name: Deploy containers with Docker Compose
   community.docker.docker_compose_v2:

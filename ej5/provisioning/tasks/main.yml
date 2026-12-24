@@ -1,11 +1,11 @@
 - name: Install wordpress
   ansible.builtin.package:
-  # Add necessary lines here
-    
+    # Add necessary lines here
+
 - name: Copy Wordpress config template
   ansible.builtin.template:
-  # Add necessary lines here
-        
+    # Add necessary lines here
+
 - name: Creates MySQL database for WordPress
   community.mysql.mysql_db:
     name: "XXX"

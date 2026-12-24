@@ -38,16 +38,16 @@ app.post('/db', (req, res) => {
             username: connection.config.user,
             userId: userId
         };
-    
+
         if(!error) {
-	        data.result = " OK";
-	        data.color = "green";
+            data.result = " OK";
+            data.color = "green";
         } else {
             data.result = " FAILED ("+error+")";
         }
-        
+
         connection.end();
-	    res.render('db', data);
+        res.render('db', data);
     });
 });
 

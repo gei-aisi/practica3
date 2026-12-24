@@ -4,15 +4,15 @@
 
 - name: Copy docker directory
   ansible.builtin.copy:
-  # Add necessary lines here
+    # Add necessary lines here
 
 - name: Copy app.py.j2 template
   ansible.builtin.template:
-  # Add necessary lines here
- 
+    # Add necessary lines here
+
 - name: Copy nginx.conf template
   ansible.builtin.template:
-  # Add necessary lines here
+    # Add necessary lines here
 
 - name: Build Docker images from Dockerfiles
   community.docker.docker_image:
@@ -30,14 +30,14 @@
 
 - name: Create network
   community.docker.docker_network:
-  # Add necessary lines here
+    # Add necessary lines here
 
 - name: Run MySQL container
   community.docker.docker_container:
     image: "XXX"
     name: "XXX"
     state: XXX
-    restart: yes
+    restart_policy: unless-stopped
     networks:
       - name: "XXX"
     networks_cli_compatible: XXX
@@ -47,7 +47,7 @@
     image: "XXX"
     name: "XXX"
     state: XXX
-    restart: yes
+    restart_policy: unless-stopped
     networks:
       - name: "XXX"
     networks_cli_compatible: XXX
@@ -57,9 +57,8 @@
     image: "XXX"
     name: "XXX"
     state: XXX
-    restart: yes
+    restart_policy: unless-stopped
     published_ports: "XXX"
     networks:
       - name: "XXX"
     networks_cli_compatible: XXX
-
